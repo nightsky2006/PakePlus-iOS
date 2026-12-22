@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<title>WordFlow · 每日英语应用</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#182230;--muted:#718096;--line:#e7ebf2;--blue:#4169e1;--blue2:#edf1ff;--green:#16845b;--red:#c84b55;--shadow:0 8px 28px rgba(31,48,78,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif}
+header{position:sticky;top:0;background:rgba(245,247,251,.92);backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.nav{max-width:1080px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--blue)}.tag{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+main{max-width:1080px;margin:24px auto;padding:0 18px 60px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:12px 0 20px}.hero h1{font-size:27px;margin:0 0 4px}.muted{color:var(--muted)}.small{font-size:12px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}.tab{border:1px solid var(--line);background:#fff;color:#536174;border-radius:10px;padding:9px 14px;white-space:nowrap;cursor:pointer}.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.stat-label{font-size:13px;color:var(--muted)}.stat-num{font-size:29px;font-weight:800;margin-top:3px}.section-title{font-size:17px;font-weight:750;margin:0 0 13px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:650}.secondary{background:#fff;color:#344054;border:1px solid var(--line);border-radius:10px;padding:9px 13px}.danger{color:var(--red);background:#fff;border:1px solid #f1d6d9;border-radius:9px;padding:7px 10px}.field{width:100%;border:1px solid #dce2ec;border-radius:10px;padding:11px 12px;background:#fff;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4169e11c}textarea.field{min-height:112px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.stack{display:grid;gap:10px}.wordlist{display:flex;flex-wrap:wrap;gap:7px}.chip{background:var(--blue2);color:#3554b5;padding:5px 9px;border-radius:8px;font-size:13px}.notice{background:#f7f9ff;border:1px solid #e1e8ff;padding:11px 13px;border-radius:11px;color:#536174;font-size:13px}
+.hidden{display:none!important}.question{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}.qhead{display:flex;justify-content:space-between;gap:10px}.qsentence{font-size:17px;margin:12px 0}.qsentence strong{color:var(--blue)}.feedback{padding:9px 11px;border-radius:9px;margin-top:9px;font-size:13px}.good{background:#eaf7f1;color:#14734f}.bad{background:#fff0f0;color:#a83e48}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff;font-size:12px;color:var(--muted)}.day.has{background:#edf1ff;border-color:#cbd6ff;color:#3554b5;font-weight:700}.day.today{outline:2px solid var(--blue)}.day em{font-style:normal;font-size:9px}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:var(--muted);font-weight:600}
+.empty{text-align:center;padding:26px;color:var(--muted)}.modalback{position:fixed;inset:0;background:#17203366;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:17px;padding:20px;box-shadow:0 20px 70px #0003}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:720px){main{margin:16px auto;padding:0 12px 45px}.hero{align-items:flex-start;flex-direction:column}.hero h1{font-size:23px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.card{padding:15px}.stat-num{font-size:25px}.nav{padding:12px}.table{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">Word<span>Flow</span></div><div class="tag">本地词库 · V1.4</div></div></header>
+<main>
+  <div class="hero"><div><div class="small muted" id="todayText"></div><h1>把背过的单词，真正用起来。</h1><div class="muted">每天积累一点，让单词从“认识”变成“会用”。</div></div><button class="primary" onclick="showTab('add')">＋ 录入今日单词</button></div>
+  <div class="tabs">
+    <button class="tab active" data-tab="home" onclick="showTab('home')">学习首页</button>
+    <button class="tab" data-tab="add" onclick="showTab('add')">单词录入</button>
+    <button class="tab" data-tab="practice" onclick="showTab('practice')">开始练习</button>
+    <button class="tab" data-tab="review" onclick="showTab('review')">间隔复习</button>
+    <button class="tab" data-tab="history" onclick="showTab('history')">单词历史</button>
+    <button class="tab" data-tab="calendar" onclick="showTab('calendar')">学习日历</button>
+    <button class="tab" data-tab="settings" onclick="showTab('settings')">AI 设置</button>
+  </div>
+
+  <section id="home" class="page">
+    <div class="grid">
+      <div class="card span-3"><div class="stat-label">累计单词</div><div class="stat-num" id="statWords">0</div><div class="small muted">去重统计</div></div>
+      <div class="card span-3"><div class="stat-label">今日新词</div><div class="stat-num" id="statToday">0</div><div class="small muted">今天录入</div></div>
+      <div class="card span-3"><div class="stat-label">待复习</div><div class="stat-num" id="statDue">0</div><div class="small muted">到期单词</div></div>
+      <div class="card span-3"><div class="stat-label">累计答题</div><div class="stat-num" id="statAnswered">0</div><div class="small muted">练习记录</div></div>
+      <div class="card span-7"><h2 class="section-title">今日学习</h2><div class="row between"><div><div class="stat-num" id="todayCount">还没有单词</div><div class="muted small">先录入今天背过的单词</div></div><button class="primary" onclick="showTab('add')">录入单词</button></div><div id="todayWords" class="wordlist" style="margin-top:16px"></div></div>
+      <div class="card span-5"><h2 class="section-title">学习建议</h2><div class="stack"><div class="notice">① 录入单词时可一行一个，也支持“单词 - 中文释义”。</div><div class="notice">② 生成题目后，尽量先凭记忆作答，再查看解析。</div><div class="notice">③ 每日复习会按到期时间随机抽取单词，不需要 AI。</div></div></div>
+      <div class="card span-12"><div class="row between"><h2 class="section-title" style="margin:0">最近学习</h2><button class="secondary" onclick="showTab('history')">查看全部</button></div><div id="recentActivity"></div></div>
+    </div>
+  </section>
+
+  <section id="add" class="page hidden">
+    <div class="grid">
+      <div class="card span-7"><h2 class="section-title">录入今天背过的单词</h2><p class="muted small">每行输入一个英文单词即可。网页会自动查询中文释义；也支持“environment - 环境”手动指定释义。重复单词会自动合并。</p>
+        <textarea id="wordInput" class="field" placeholder="environment&#10;opportunity&#10;improve"></textarea>
+        <div class="row between" style="margin-top:12px;flex-wrap:wrap"><span class="small muted" id="parseCount">等待录入</span><button class="primary" id="addWordsBtn" onclick="addWords()">查询词义并保存</button></div><div class="small muted" id="lookupStatus" style="margin-top:8px"></div>
+      </div>
+      <div class="card span-5"><h2 class="section-title">录入小提示</h2><div class="stack"><div class="notice">建议每天背完一组单词后统一录入，方便按日期回顾。</div><div class="notice">如果只填写英文，稍后可以补充中文释义；也可以只录入英文，复习时先回忆词义。</div><div class="notice">数据只保存在当前浏览器/设备中。清理浏览器数据可能导致记录丢失，请定期导出备份。</div></div></div>
+      <div class="card span-12"><h2 class="section-title">今天已经录入</h2><div id="addTodayList"></div></div>
+    </div>
+  </section>
+
+  <section id="practice" class="page hidden">
+    <div class="grid"><div class="card span-12">
+      <h2 class="section-title">每日学习 · 新知识练习</h2>
+      <p class="muted small">这里只练习新学或主动选择的单词，不执行到期复习计划。</p>
+      <div class="row" style="flex-wrap:wrap;margin:12px 0"><select id="practiceScope" class="field" style="width:auto" onchange="renderPracticeWords()"><option value="today">今天录入的新词</option><option value="all">全部已学单词</option></select><span id="practiceWordInfo" class="muted small"></span></div>
+      <div class="row" style="flex-wrap:wrap"><button class="primary" onclick="startLearningLocal()">本地随机练习 · 中译英</button><button class="secondary" onclick="startLearningAI()">AI 语境填空练习</button></div>
+      <div id="questionArea" style="margin-top:15px"><div class="empty">选择一种学习方式开始练习。</div></div>
+    </div></div>
+  </section>
+
+  <section id="review" class="page hidden">
+    <div class="grid"><div class="card span-12"><h2 class="section-title">每日复习 · 巩固旧知识</h2><p class="muted small">复习只从各自的到期队列抽题。两种方式独立安排复习时间，互不替代。</p><div id="reviewSummary"></div>
+      <div class="row" style="flex-wrap:wrap;margin-top:15px"><button class="primary" onclick="startReview('local')">本地随机复习 · 中译英</button><button class="secondary" onclick="startReview('ai')">AI 语境复习 · 填空</button></div>
+    </div><div class="card span-12"><h2 class="section-title">复习队列</h2><div id="reviewList"></div></div></div>
+  </section>
+
+  <section id="history" class="page hidden">
+    <div class="grid"><div class="card span-12"><div class="row between"><h2 class="section-title" style="margin:0">每日单词历史</h2><button class="secondary" onclick="exportData()">导出备份</button></div><div id="historyContent" style="margin-top:12px"></div></div><div class="card span-12"><div class="row between"><h2 class="section-title" style="margin:0">错题记录</h2><button class="secondary" onclick="clearWrong()">清空错题记录</button></div><div id="wrongContent" style="margin-top:12px"></div></div></div>
+  </section>
+
+  <section id="calendar" class="page hidden">
+    <div class="grid"><div class="card span-12"><div class="row between"><div><h2 class="section-title" style="margin:0">学习日历</h2><div class="muted small">蓝色日期表示当天有单词记录</div></div><div class="row"><button class="secondary" onclick="changeMonth(-1)">‹</button><strong id="monthLabel"></strong><button class="secondary" onclick="changeMonth(1)">›</button></div></div><div class="calendar" id="calendarGrid" style="margin-top:16px"></div><div id="calendarDetail" class="notice" style="margin-top:14px">点击日期查看当天单词。</div></div></div>
+  </section>
+
+  <section id="settings" class="page hidden">
+    <div class="grid"><div class="card span-12"><h2 class="section-title">学习定位与难度</h2><p class="muted small">用于每日学习的词汇范围参考和 AI 题目难度；不会改变每日复习队列。</p><div class="row" style="flex-wrap:wrap"><select id="profileType" class="field" style="max-width:190px"><option value="grade">按年级</option><option value="exam">按考试目标</option></select><select id="profileValue" class="field" style="max-width:240px"></select><select id="difficulty" class="field" style="max-width:180px"><option value="easy">简单</option><option value="normal">适中</option><option value="hard">挑战</option></select><button class="primary" onclick="saveProfile()">保存学习定位</button></div><div id="profileStatus" class="small muted" style="margin-top:8px"></div></div><div class="card span-7"><h2 class="section-title">可选 AI 设置</h2><div class="stack">
+      <label class="small muted">接口地址（OpenAI 兼容 Chat Completions）</label><input id="apiBase" class="field" placeholder="例如：https://api.example.com/v1">
+      <label class="small muted">模型名称</label><input id="apiModel" class="field" placeholder="例如：deepseek-chat">
+      <label class="small muted">API Key</label><input id="apiKey" type="password" class="field" placeholder="输入你的 API Key">
+      <div class="notice">API Key 会保存在当前浏览器本地。请只使用你信任的服务商；不要在公共设备上保存密钥。浏览器直接请求第三方接口可能受 CORS 跨域限制。</div>
+      <div class="row"><button class="primary" onclick="saveSettings()">保存设置</button><button class="secondary" onclick="testAI()">测试连接</button></div><div id="aiStatus" class="small muted"></div>
+    </div></div><div class="card span-5"><h2 class="section-title">数据管理</h2><div class="stack"><button class="secondary" onclick="exportData()">导出全部数据（JSON）</button><label class="secondary" style="text-align:center;cursor:pointer">导入备份 JSON<input type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"></label><button class="danger" onclick="resetData()">清空本机全部数据</button><p class="small muted">建议每隔一段时间导出备份。导入会合并单词记录并恢复练习数据。</p></div></div></div>
+  </section>
+</main>
+<footer>WordFlow Lite V1.4 · 数据保存在当前设备浏览器中</footer>
+<div id="modalRoot"></div>
+<script src="dict.js"></script>
+<script>
+const KEY='wordflow_v1_data', SETTINGS='wordflow_v1_settings';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const addDays=(date,n)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const uid=()=>Math.random().toString(36).slice(2,10);
+let data=loadData(), settings=loadSettings(), calDate=new Date(), currentQuestions=[];
+function shuffle(list){let a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function loadData(){try{let d=JSON.parse(localStorage.getItem(KEY))||{};let words=d.words||[];words.forEach(w=>{w.progress=w.progress||{local:{interval:1,due:w.due||today(),streak:0},ai:{interval:1,due:w.due||today(),streak:0}};['local','ai'].forEach(k=>{w.progress[k]=w.progress[k]||{interval:1,due:w.due||today(),streak:0}})});return {...d,words,answers:d.answers||[],wrong:d.wrong||[],questionBank:d.questionBank||[]}}catch(e){return {words:[],answers:[],wrong:[],questionBank:[]}}}
+function save(){data.questionBank=data.questionBank||[];localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function loadSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS))||{base:'',model:'',key:'',profileType:'grade',profileValue:'大学',difficulty:'normal'}}catch(e){return {base:'',model:'',key:''}}}
+function dateText(d){return new Date(d+'T00:00:00').toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}
+function norm(s){return s.trim().toLowerCase()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function parseWords(raw){return raw.split(/\n|[,，;；]+/).map(line=>line.trim()).filter(Boolean).map(line=>{let p=line.split(/\s*(?:[-—:：]|\t)\s*/);return {word:p[0].trim(),meaning:(p.slice(1).join(' ')||'').trim()}}).filter(x=>x.word)}
+// 常用词内置释义：优先本地命中，不依赖网络。
+const BUILTIN_MEANINGS={
+  hello:'你好；喂；哈喽',hi:'嗨；你好',hey:'嘿；喂',goodbye:'再见',bye:'再见；拜拜',thanks:'谢谢',thank:'感谢；谢谢',please:'请；拜托',sorry:'对不起；抱歉',yes:'是；好的',no:'不；不是',
+  apple:'苹果',book:'书；书籍；预订',water:'水；浇水', friend:'朋友',family:'家庭；家人',school:'学校',student:'学生',teacher:'老师；教师',study:'学习；研究',learn:'学习；学会',
+  love:'爱；热爱',like:'喜欢；像',want:'想要；需要',need:'需要；必须',make:'制作；使得',do:'做；干；助动词',go:'去；走',come:'来；来到',get:'得到；获得；变得',give:'给；提供',take:'拿；带走；花费',
+  happy:'快乐的；幸福的',sad:'悲伤的；难过的',beautiful:'美丽的；漂亮的',important:'重要的',different:'不同的；有区别的',possible:'可能的',easy:'容易的；轻松的',hard:'困难的；努力的；坚硬的',
+  environment:'环境；周围状况',opportunity:'机会；时机',improve:'改善；提高；改进',achieve:'实现；达到；完成',success:'成功；成就',develop:'发展；培养；开发',create:'创造；创作',
+  computer:'计算机；电脑',phone:'电话；手机',time:'时间；次数',day:'一天；白天',today:'今天',tomorrow:'明天',yesterday:'昨天',world:'世界',people:'人；人们',person:'人；个人',
+  work:'工作；作品；起作用',play:'玩；播放；戏剧',run:'跑；经营；运行',read:'阅读；读',write:'写；书写',speak:'说；讲',talk:'交谈；谈话',listen:'听；倾听',watch:'观看；注视',see:'看见；理解',
+  house:'房子；住宅',home:'家；家庭',food:'食物',beautifully:'漂亮地；美好地',question:'问题；疑问；询问',answer:'回答；答案',example:'例子；榜样',idea:'想法；主意',problem:'问题；难题',
+  fast:'快的；迅速地',slow:'慢的；缓慢的',new:'新的；新鲜的',old:'老的；旧的',young:'年轻的',big:'大的',small:'小的',great:'伟大的；很好的',good:'好的；优良的',bad:'坏的；糟糕的'
+};
+const meaningCache=(()=>{try{return JSON.parse(localStorage.getItem('wordflow_meaning_cache')||'{}')}catch{return {}}})();
+function cleanMeaning(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim()}
+async function lookupMeaning(word){
+  const key=word.trim().toLowerCase();
+  if(BUILTIN_MEANINGS[key])return BUILTIN_MEANINGS[key];
+  if(window.ECDICT && window.ECDICT[key]){
+    let m=cleanMeaning(window.ECDICT[key]);
+    if(m){if(m.length>180)m=m.slice(0,178)+'…';return m;}
+  }
+  if(meaningCache[key])return meaningCache[key];
+  throw new Error('本地词典未收录：'+word);
+}
+async function addWords(){
+  const input=document.getElementById('wordInput'),status=document.getElementById('lookupStatus'),btn=document.getElementById('addWordsBtn');
+  const items=parseWords(input.value);
+  if(!items.length)return alert('请先输入英文单词。');
+  btn.disabled=true;btn.textContent='正在查询并保存…';
+  let added=0,updated=0,failed=[],report=[];
+  try{
+    for(let i=0;i<items.length;i++){
+      const x=items[i];let meaning=x.meaning||'';
+      if(!meaning){
+        status.textContent='正在查询词义（'+(i+1)+'/'+items.length+'）：'+x.word;
+        try{meaning=await lookupMeaning(x.word)}catch(err){failed.push(x.word);meaning=''}
+      }
+      const key=norm(x.word);let old=data.words.find(z=>norm(z.word)===key);
+      if(old){
+        if(meaning&&!old.meaning){old.meaning=meaning;updated++}
+      }else{
+        data.words.push({id:uid(),word:x.word,meaning:meaning||'',date:today(),created:Date.now(),interval:1,due:addDays(today(),1),streak:0,lastResult:null,progress:{local:{interval:1,due:addDays(today(),1),streak:0},ai:{interval:1,due:addDays(today(),1),streak:0}}});
+        added++;
+      }
+      report.push(x.word+' → '+(meaning||'未查到释义'));
+    }
+    input.value='';save();
+    status.textContent='完成：新增 '+added+' 个，补充释义 '+updated+' 个。'+(failed.length?'未查到：'+failed.join('、'):'');
+    const dictCount=window.ECDICT&&typeof window.ECDICT==='object'?Object.keys(window.ECDICT).length:0;
+    alert('录入完成！\n'+report.join('\n')+'\n\n词典状态：'+(dictCount?('本地词典已加载 '+dictCount+' 词'):'本地词典未加载'));
+  }catch(err){
+    status.textContent='录入遇到问题：'+err.message;
+    alert('录入失败：'+err.message);
+  }finally{
+    btn.disabled=false;btn.textContent='查询词义并保存';
+  }
+}
+function renderAll(){document.getElementById('todayText').textContent=dateText(today());let t=data.words.filter(w=>w.date===today());document.getElementById('statWords').textContent=data.words.length;document.getElementById('statToday').textContent=t.length;document.getElementById('statDue').textContent=data.words.filter(w=>isDue(w,'local')||isDue(w,'ai')).length;document.getElementById('statAnswered').textContent=data.answers.length;document.getElementById('todayCount').textContent=t.length+' 个单词';document.getElementById('todayWords').innerHTML=t.length?t.map(w=>`<span class="chip">${esc(w.word)}</span>`).join(''):'<span class="muted small">今天还没有录入单词。</span>';renderRecent();renderAddList();renderHistory();renderWrong();renderReview();renderCalendar();renderPracticeWords();syncSettings();syncProfileControls()}
+function renderRecent(){let dates=[...new Set(data.words.map(w=>w.date))].sort().reverse().slice(0,5);document.getElementById('recentActivity').innerHTML=dates.length?dates.map(d=>`<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${dateText(d)}</span><strong>${data.words.filter(w=>w.date===d).length} 个单词</strong></div>`).join(''):'<div class="empty">还没有学习记录</div>'}
+function renderAddList(){let a=data.words.filter(w=>w.date===today());document.getElementById('addTodayList').innerHTML=a.length?`<div class="wordlist">${a.map(w=>`<span class="chip">${esc(w.word)}${w.meaning?' · '+esc(w.meaning):''} <button title="删除" onclick="deleteWord('${w.id}')" style="border:0;background:none;color:#8b98ab">×</button></span>`).join('')}</div>`:'<div class="empty">今天还没有录入单词。</div>'}
+function deleteWord(id){if(confirm('确定删除这个单词及其相关复习信息吗？')){data.words=data.words.filter(w=>w.id!==id);save()}}
+function renderHistory(){let dates=[...new Set(data.words.map(w=>w.date))].sort().reverse();document.getElementById('historyContent').innerHTML=dates.length?dates.map(d=>{let ws=data.words.filter(w=>w.date===d);return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row between"><strong>${dateText(d)}</strong><span class="small muted">${ws.length} 个</span></div><div class="wordlist" style="margin-top:8px">${ws.map(w=>`<span class="chip">${esc(w.word)}${w.meaning?' · '+esc(w.meaning):''}</span>`).join('')}</div></div>`}).join(''):'<div class="empty">暂无历史记录</div>'}
+function renderWrong(){let a=data.wrong.slice().reverse();document.getElementById('wrongContent').innerHTML=a.length?`<table class="table"><thead><tr><th>单词</th><th>你的答案</th><th>正确答案</th><th>日期</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.word)}</td><td>${esc(x.given||'未填写')}</td><td>${esc(x.answer)}</td><td>${esc(x.date)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">还没有错题，继续保持。</div>'}
+function clearWrong(){if(confirm('确定清空错题记录吗？不会删除单词和复习进度。')){data.wrong=[];save()}}
+function ensureProgress(w){w.progress=w.progress||{};['local','ai'].forEach(k=>{w.progress[k]=w.progress[k]||{interval:1,due:w.due||today(),streak:0}});return w.progress}
+function isDue(w,kind){let p=ensureProgress(w)[kind];return (p.due||today())<=today()}
+function renderReview(){let ld=data.words.filter(w=>isDue(w,'local')),ad=data.words.filter(w=>isDue(w,'ai'));document.getElementById('reviewSummary').innerHTML=`<div class="row" style="gap:30px;flex-wrap:wrap"><div><div class="stat-num">${ld.length}</div><div class="small muted">本地复习到期</div></div><div><div class="stat-num">${ad.length}</div><div class="small muted">AI 复习到期</div></div></div>`;document.getElementById('reviewList').innerHTML=`<div class="notice">本地队列：${ld.length} 个到期单词；AI 队列：${ad.length} 个到期单词。两边分别计算，不会因为完成其中一种而清除另一种。</div>`}
+function renderPracticeWords(){let s=document.getElementById('practiceScope')?.value||'today';let ws=s==='all'?data.words:data.words.filter(w=>w.date===today());let el=document.getElementById('practiceWordInfo');if(el)el.textContent=`可练习 ${ws.length} 个单词`;return ws}
+function profileDescription(){let type=settings.profileType||'grade',value=settings.profileValue||'大学',diff=settings.difficulty||'normal';return `${type==='exam'?'考试目标':'学习阶段'}：${value}；难度：${diff==='easy'?'简单':diff==='hard'?'挑战':'适中'}`}
+function questionPrompt(ws,kind){let level=settings.profileValue||'大学',diff=settings.difficulty||'normal';let d=diff==='easy'?'使用简单常见词汇和清晰句型':diff==='hard'?'使用更复杂的句型、自然搭配和有区分度的语境':'使用中等复杂度句型和自然语境';return `你是一名英语教师。学习定位：${level}。难度：${d}。请为下面单词生成最多${Math.min(ws.length,10)}道英文语境填空题，每个词尽量各出一道。句子必须自然，目标单词完整替换为______，不能在句子其他位置泄露答案。只返回JSON数组，不要Markdown：[{"word":"目标词","sentence":"英文句子，含______","answer":"目标词","explanation":"简短中文解析"}]。单词：${ws.map(w=>w.word+(w.meaning?'（'+w.meaning+'）':'')).join('、')}`}
+function beginLocal(ws,mode){if(!ws.length)return alert('当前没有可练习的单词。');currentQuestions=shuffle(ws).slice(0,10).map(w=>({word:w.word,sentence:w.meaning||'（尚未填写中文释义，请先补充释义）',answer:w.word,explanation:`正确答案：${w.word}${w.meaning?'；'+w.meaning:''}`,id:uid(),source:'local',mode,kind:'local'}));renderQuestions()}
+function startLearningLocal(){beginLocal(renderPracticeWords(),'learn')}
+async function startLearningAI(){await generateAIQuestions(renderPracticeWords(),'learn')}
+async function generateAIQuestions(ws,mode){if(!ws.length)return alert('当前没有可练习的单词。');if(!settings.base||!settings.model||!settings.key){alert('请先在“设置”中配置 AI 接口。');showTab('settings');return}let area=document.getElementById('questionArea');area.innerHTML='<div class="empty">AI 正在生成题目…</div>';try{let r=await fetch(settings.base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+settings.key},body:JSON.stringify({model:settings.model,temperature:.7,messages:[{role:'user',content:questionPrompt(ws,mode)}]})});if(!r.ok)throw Error('接口返回 '+r.status);let j=await r.json(),raw=(j.choices?.[0]?.message?.content||'').replace(/```json|```/g,'').trim(),qs=JSON.parse(raw);if(!Array.isArray(qs)||!qs.length)throw Error('AI 返回格式不正确');currentQuestions=shuffle(qs).map(q=>({...q,id:uid(),source:'ai',mode,kind:'ai'}));if(mode==='learn'){data.questionBank=data.questionBank||[];qs.forEach(q=>{if(q.word&&q.sentence&&q.answer&&!data.questionBank.some(x=>norm(x.word)===norm(q.word)&&x.sentence===q.sentence))data.questionBank.push({...q,created:today()})});save()}renderQuestions()}catch(e){area.innerHTML=`<div class="notice">AI 生成失败：${esc(e.message)}。请检查接口设置后重试。</div>`}}
+function renderQuestions(){let area=document.getElementById('questionArea');area.innerHTML=currentQuestions.map((q,i)=>`<div class="question" id="q_${q.id}"><div class="qhead"><strong>第 ${i+1} 题</strong><span class="small muted">${q.mode==='review'?'复习':'学习'} · ${q.kind==='ai'?'AI 语境':'本地中译英'}</span></div><div class="qsentence">${esc(q.sentence).replace(/______|_{3,}/g,'<strong>________</strong>')}</div><div class="row"><input class="field" id="ans_${q.id}" placeholder="输入英文单词" autocomplete="off"><button class="primary" onclick="checkAnswer('${q.id}')">提交</button></div><div id="fb_${q.id}"></div></div>`).join('')+`<div class="small muted">题目顺序随机排列；答案仅在提交后显示。</div>`}
+function checkAnswer(id){let q=currentQuestions.find(x=>x.id===id);if(!q)return;let inp=document.getElementById('ans_'+id),given=inp.value.trim(),correct=norm(given)===norm(q.answer),fb=document.getElementById('fb_'+id);if(fb.dataset.done==='1')return;fb.dataset.done='1';inp.disabled=true;data.answers.push({id:uid(),word:q.word,given,answer:q.answer,correct,date:today(),question:q.sentence,mode:q.mode,kind:q.kind});let w=data.words.find(x=>norm(x.word)===norm(q.word));if(w&&q.mode==='review'){let p=ensureProgress(w)[q.kind];if(correct){p.streak=(p.streak||0)+1;p.interval=Math.min(30,Math.max(1,(p.interval||1)*2));p.due=addDays(today(),p.interval)}else{p.streak=0;p.interval=1;p.due=addDays(today(),1);data.wrong.push({word:q.word,given,answer:q.answer,date:today(),question:q.sentence,kind:q.kind})}}fb.className='feedback '+(correct?'good':'bad');fb.innerHTML=correct?`回答正确！${esc(q.explanation||'做得好。')}`:`还差一点。正确答案：<strong>${esc(q.answer)}</strong><br>${esc(q.explanation||'建议继续巩固。')}`;save()}
+function startReview(kind){let due=shuffle(data.words.filter(w=>isDue(w,kind))).slice(0,10);if(!due.length)return alert(kind==='local'?'本地复习今天没有到期单词。':'AI 复习今天没有到期单词。');showTab('practice');document.getElementById('practiceScope').value='all';if(kind==='local'){beginLocal(due,'review')}else{let bank=data.questionBank||[];let saved=[];due.forEach(w=>{let q=shuffle(bank.filter(q=>norm(q.word)===norm(w.word)&&q.sentence&&q.answer))[0];if(q)saved.push({...q,id:uid(),source:'saved',mode:'review',kind:'ai'})});let missing=due.filter(w=>!saved.some(q=>norm(q.word)===norm(w.word)));currentQuestions=saved;if(missing.length){generateAIQuestions(due,'review');return}renderQuestions()}}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth();document.getElementById('monthLabel').textContent=`${y}年${m+1}月`;let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let html=['日','一','二','三','四','五','六'].map(x=>`<div class="small muted" style="text-align:center;padding:5px">周${x}</div>`).join('');for(let i=0;i<first;i++)html+='<div></div>';for(let d=1;d<=days;d++){let key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,count=data.words.filter(w=>w.date===key).length;html+=`<button class="day ${count?'has':''} ${key===today()?'today':''}" onclick="calendarPick('${key}')">${d}${count?`<em>${count}词</em>`:''}</button>`}document.getElementById('calendarGrid').innerHTML=html}
+function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar()}
+function calendarPick(d){let ws=data.words.filter(w=>w.date===d);document.getElementById('calendarDetail').innerHTML=`<strong>${dateText(d)}</strong><br>${ws.length?ws.map(w=>esc(w.word)).join('、'):'当天没有录入单词。'}`}
+function syncSettings(){document.getElementById('apiBase').value=settings.base||'';document.getElementById('apiModel').value=settings.model||'';document.getElementById('apiKey').value=settings.key||''}
+function syncProfileControls(){let t=document.getElementById('profileType'),v=document.getElementById('profileValue'),d=document.getElementById('difficulty');if(!t)return;t.value=settings.profileType||'grade';let opts=t.value==='exam'?['大学英语四级','大学英语六级','专四','专八','考研英语','雅思','托福']:['初中','高中','大学专科','大学本科','自学英语'];v.innerHTML=opts.map(x=>`<option>${x}</option>`).join('');v.value=settings.profileValue||opts[0];d.value=settings.difficulty||'normal'}
+document.addEventListener('change',e=>{if(e.target.id==='profileType'){settings.profileType=e.target.value;syncProfileControls()}});
+function saveProfile(){settings.profileType=document.getElementById('profileType').value;settings.profileValue=document.getElementById('profileValue').value;settings.difficulty=document.getElementById('difficulty').value;localStorage.setItem(SETTINGS,JSON.stringify(settings));document.getElementById('profileStatus').textContent='已保存：'+profileDescription()}
+function saveSettings(){settings={base:document.getElementById('apiBase').value.trim(),model:document.getElementById('apiModel').value.trim(),key:document.getElementById('apiKey').value.trim()};localStorage.setItem(SETTINGS,JSON.stringify(settings));document.getElementById('aiStatus').textContent='设置已保存在本机浏览器。'}
+async function testAI(){saveSettings();let s=document.getElementById('aiStatus');if(!settings.base||!settings.model||!settings.key){s.textContent='请完整填写接口地址、模型名称和 API Key。';return}s.textContent='正在测试…';try{let r=await fetch(settings.base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+settings.key},body:JSON.stringify({model:settings.model,messages:[{role:'user',content:'只回复 OK'}],max_tokens:5})});if(!r.ok)throw new Error('HTTP '+r.status);s.textContent='连接成功，AI 接口可用。'}catch(e){s.textContent='连接失败：'+e.message+'。请检查接口、密钥、模型和跨域设置。'}}
+function exportData(){let blob=new Blob([JSON.stringify({data,settings,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wordflow-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.data?.words)throw new Error('文件格式不正确');let map=new Map(data.words.map(w=>[norm(w.word),w]));x.data.words.forEach(raw=>{let w={...raw};if(!w.meaning&&Array.isArray(w.senses))w.meaning=w.senses.map(v=>v.meaning||v.translation||'').filter(Boolean).join('；');w.date=w.date||w.createdDate||today();w.interval=w.interval||1;w.due=w.due||today();w.streak=w.streak||0;w.progress=w.progress||{local:{interval:1,due:w.due,streak:0},ai:{interval:1,due:w.due,streak:0}};if(!map.has(norm(w.word)))map.set(norm(w.word),w)});data.words=[...map.values()];data.answers=[...data.answers,...(x.data.answers||[])];data.wrong=[...data.wrong,...(x.data.wrong||[])];data.questionBank=[...(data.questionBank||[]),...(x.data.questionBank||[])];save();alert('导入完成。')}catch(err){alert('导入失败：'+err.message)}};r.readAsText(f);e.target.value=''}
+function resetData(){if(confirm('这会删除本机全部单词、练习和错题记录，且无法撤销。建议先导出备份。确定继续吗？')){data={words:[],answers:[],wrong:[],questionBank:[]};save()}}
+document.getElementById('wordInput').addEventListener('input',e=>{let n=parseWords(e.target.value).length;document.getElementById('parseCount').textContent=n?`识别到 ${n} 个单词`:'等待录入'});
+renderAll();
+</script>
+</body>
+</html>
